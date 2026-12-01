@@ -1,0 +1,5 @@
+# week12
+
+## Bass guitar vs regular guitar recognition
+
+I wanted to play around with seeing how I could get the teachable machine to recognize similar looking objects. I have a bass guitar and a regular electric guitar. Besides being different colors and shapes, they still are fairly similar objects and get held the same way. I wanted to see how I could train the model to distinguish between the two. I used training data of me holding each instrument both strapped onto my shoulder and also just infront of the camera. I also made sure to get different backgrounds as well as another group with me in the frame but with no instrument to try to eliminate false positives. Overall, it works okay. It does a much better job recognizing the bass than the electric guitar. I made it apply a different filter when each comes on screen just to see how I can use the model to drive different parts of the sketch. I think adding more training data and possibly using more locations would help.
