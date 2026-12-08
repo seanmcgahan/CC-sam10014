@@ -8,6 +8,7 @@ let fingerY;
 // starting position of pipes / gates
 let start = 700;
 let start2 = 1100;
+let start3 = 1500;
 
 let speed = 3; // speed pipes move across at
 
@@ -23,6 +24,13 @@ let countdown = true;
 // countdown logic
 let countdownNumber = 3;
 let countdownStart = 0;
+
+// score logic
+let score = 0;
+
+let passedPipe1 = false;
+let passedPipe2 = false;
+let passedPipe3 = false;
 
 // class of squares (based code off example from class a few weeks ago, changed from circles to squares )
 class Square {
@@ -53,7 +61,7 @@ class Square {
     }
 }
 
-// have two different pipes come across screen at different heights
+// have three different pipes come across screen at different heights
 // I called these pipes at first but they are more like gates, was thinking of flappybird
 function drawPipe() {
     push();
@@ -69,10 +77,17 @@ function drawPipe() {
     rect(start2, -200, 25, 300);
     rect(start2, 300, 25, 300);
     pop();
+
+    push();
+    noStroke();
+    fill(255);
+    rect(start3, -100, 25, 300);
+    rect(start3, 400, 25, 300);
+    pop();
 }
 
 async function setup() {
-    createCanvas(800, 600);
+    createCanvas(1200, 600);
 
     for (let i = 0; i < numSquare; i++) {
         square.push(new Square(random(10, 50)));
@@ -86,7 +101,7 @@ instructions.position(358, 690);
     handPose = await ml5.handPose({ flipped: true });
 
     video = createCapture(VIDEO, { flipped: true });
-    video.size(800, 600);
+    video.size(1200, 600);
     video.hide();
 
 
@@ -171,23 +186,28 @@ function draw() {
     drawPipe();
     start = start - speed;
     start2 = start2 - speed;
+    start3 = start3 - speed;
 
     // reset position across screen
     if (start < -25) {
         start = width + 25;
+        passedPipe1 = false; // reset passedPipe1 when pipe resets
     }
 
     if (start2 < -25) {
         start2 = width + 25;
+        passedPipe2 = false; // reset passedPipe2 when pipe resets
+    }
+
+    if (start3 < -25) {
+        start3 = width + 25;
+        passedPipe3 = false; // reset passedPipe3 when pipe resets
     }
 
     if (hands.length > 0) {
-        fingerX = hands[0].index_finger_tip.x;
+        fingerX = map(hands[0].index_finger_tip.x, 100, 1100, 0, 1200);
+        // fingerX = hands[0].index_finger_tip.x;
         fingerY = hands[0].index_finger_tip.y;
-        let thumbX = hands[0].thumb_tip.x;
-        let thumbY = hands[0].thumb_tip.y;
-        let middleX = hands[0].middle_finger_tip.x;
-        let middleY = hands[0].middle_finger_tip.y;
 
 
         // draw index finger
@@ -230,6 +250,8 @@ function draw() {
             }
         }
 
+
+
         if (gameOver) {
             push();
             fill(255);
@@ -246,6 +268,31 @@ function draw() {
         }
 
     }
+     // scoring
+        if (fingerX > start + 25 && !passedPipe1) {
+            score++;
+            passedPipe1 = true;
+        }
+
+        if (fingerX > start2 + 25 && !passedPipe2) {
+            score++;
+            passedPipe2 = true;
+        }
+
+        if (fingerX > start3 + 25 && !passedPipe3) {
+            score++;
+            passedPipe3 = true;
+        }
+
+
+    // draw score
+        push();
+        fill('red');
+        stroke(5);
+        textAlign(CENTER, CENTER);
+        textSize(40);
+        text(score, width/2, 50);
+        pop();
 }
         
 
@@ -256,6 +303,7 @@ function gotHands(results) {
 function keyPressed() {
     if (key === ' ' && gameOver) {
         gameOver = false;
+        score = 0; // reset the score
         loop(); // restart
     }
 
