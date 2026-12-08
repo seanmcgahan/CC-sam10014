@@ -2,6 +2,9 @@ let video;
 let handPose;
 let hands = [];
 
+let fingerX;
+let fingerY;
+
 // starting position of pipes / gates
 let start = 700;
 let start2 = 1100;
@@ -15,6 +18,11 @@ let numSquare = 20;
 let gameOver = false;
 let menu = true;
 let getReady = true;
+let countdown = true;
+
+// countdown logic
+let countdownNumber = 3;
+let countdownStart = 0;
 
 // class of squares (based code off example from class a few weeks ago, changed from circles to squares )
 class Square {
@@ -100,16 +108,57 @@ function draw() {
         return;
     }
 
-// // get ready screen
-//     if (getReady) {
-//         background(100);
-//         fill(255);
-//         stroke(5);
-//         textAlign(CENTER, CENTER);
-//         textSize(80);
-//         text('Get Ready', width / 2, height / 2);
-//         return;
-//     }
+    // dectect hands for get ready screen
+        if (hands.length > 0) {
+        fingerX = hands[0].index_finger_tip.x;
+        fingerY = hands[0].index_finger_tip.y;
+        }
+
+
+        
+// get ready screen
+    if (getReady) {
+        background(100);
+        fill(255);
+        stroke(5);
+        textAlign(CENTER, CENTER);
+        textSize(80);
+        text('Get Ready', width / 2, height / 2);
+        // draw index
+        push();
+        noFill();
+        colorMode(HSB);
+        stroke(180, 100, 100)
+        ellipse(fingerX, fingerY, 20, 20);
+        pop();
+        return;
+    }
+
+    //countdown
+    if (countdown) {
+        background(100);
+        fill(255);
+        stroke(5);
+        textAlign(CENTER, CENTER);
+        textSize(80);
+        // countdown from 3
+        countdownNumber = 3 - Math.floor((millis() - countdownStart) / 1000);
+        text(countdownNumber, width / 2, height / 2);
+
+        // draw index
+        push();
+        noFill();
+        colorMode(HSB);
+        stroke(180, 100, 100)
+        ellipse(fingerX, fingerY, 20, 20);
+        pop();
+
+        // when reaching 0
+        if (countdownNumber === 0) {
+            countdown = false;
+        }
+        return;
+    }
 
     background(100);
     //image(video, 0, 0, width, height);
@@ -133,8 +182,8 @@ function draw() {
     }
 
     if (hands.length > 0) {
-        let fingerX = hands[0].index_finger_tip.x;
-        let fingerY = hands[0].index_finger_tip.y;
+        fingerX = hands[0].index_finger_tip.x;
+        fingerY = hands[0].index_finger_tip.y;
         let thumbX = hands[0].thumb_tip.x;
         let thumbY = hands[0].thumb_tip.y;
         let middleX = hands[0].middle_finger_tip.x;
@@ -190,28 +239,15 @@ function draw() {
             text('Game Over', width / 2, height / 2);
             textSize(20);
             text('Press space to restart', width / 2, height / 2 + 75);
+            text('Press "m" to return to menu', width / 2, height / 2 + 100);
             pop();
 
         
         }
 
-
-            // get ready screen
-    if (getReady) {
-        background(100);
-        fill(255);
-        stroke(5);
-        textAlign(CENTER, CENTER);
-        textSize(80);
-        text('Get Ready', width / 2, height / 2);
-        return;
-    }
     }
 }
         
-
-    
-
 
 function gotHands(results) {
     hands = results;
@@ -223,6 +259,11 @@ function keyPressed() {
         loop(); // restart
     }
 
+    if (key === 'm' && gameOver) {
+        menu = true;
+        loop();
+    }
+
     if (key === ' ' && menu) {
         menu = false; 
         getReady = true;
@@ -231,7 +272,15 @@ function keyPressed() {
     else if (key === ' ' && getReady) {
         menu = false;
         getReady = false;
+        countdown = true;
+        // start coundown on this keypress!!
+        countdownStart = millis();
+        // loop(); // restart
+    }
+
+    else if (key === ' ' && countdown) {
+        menu = false;
+        getReady = false;
         loop(); // restart
     }
 }
-
