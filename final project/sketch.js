@@ -32,6 +32,12 @@ let passedPipe1 = false;
 let passedPipe2 = false;
 let passedPipe3 = false;
 
+
+// visual style
+let fish; // image of the fish character
+let reefTop; // top part of the reef, placed over pipe
+let reefBottom; // bottom part of the reef, placed under pipe
+
 // class of squares (based code off example from class a few weeks ago, changed from circles to squares )
 class Square {
     constructor(mySize) {
@@ -66,23 +72,29 @@ class Square {
 function drawPipe() {
     push();
     noStroke();
-    fill(255);
+    noFill();
     rect(start, 0, 25, 300);
+    image(reefTop, start - 16, 0, 55, 305);
     rect(start, 500, 25, 500);
+    image(reefBottom, start - 16, 500, 55, 305);
     pop();
 
     push();
     noStroke();
-    fill(255);
+    noFill();
     rect(start2, -200, 25, 300);
+    image(reefTop, start2 - 16, -200, 55, 305);
     rect(start2, 300, 25, 300);
+    image(reefBottom, start2 - 16, 300, 55, 305);
     pop();
 
     push();
     noStroke();
-    fill(255);
+    noFill();
     rect(start3, -100, 25, 300);
+    image(reefTop, start3 - 16, -100, 55, 305);
     rect(start3, 400, 25, 300);
+    image(reefBottom, start3 - 16, 400, 55, 305);
     pop();
 }
 
@@ -92,6 +104,11 @@ async function setup() {
     for (let i = 0; i < numSquare; i++) {
         square.push(new Square(random(10, 50)));
     }
+
+// load fish image
+    fish = await loadImage('assets/fish1.png');
+    reefTop = await loadImage('assets/reef Top.png');
+    reefBottom = await loadImage('assets/reef Bottom.png');
         
 // html text
 instructions = createP('Use your index finger to navigate through the gates and avoid the squares!');
@@ -109,10 +126,11 @@ instructions.position(358, 690);
 }
 
 
+
 function draw() {
 // load menu screen
     if (menu) {
-        background(100);
+        background(0, 35, 102);
         fill(255);
         stroke(5);
         textAlign(CENTER, CENTER);
@@ -133,7 +151,7 @@ function draw() {
         
 // get ready screen
     if (getReady) {
-        background(100);
+        background(0, 35, 102);
         fill(255);
         stroke(5);
         textAlign(CENTER, CENTER);
@@ -146,12 +164,19 @@ function draw() {
         stroke(180, 100, 100)
         ellipse(fingerX, fingerY, 20, 20);
         pop();
+        // return;
+
+        // draw fish
+        push();
+        imageMode(CENTER);
+        image(fish, fingerX, fingerY, 40, 40);
+        pop();
         return;
     }
 
     //countdown
     if (countdown) {
-        background(100);
+        background(0, 35, 102);
         fill(255);
         stroke(5);
         textAlign(CENTER, CENTER);
@@ -168,6 +193,12 @@ function draw() {
         ellipse(fingerX, fingerY, 20, 20);
         pop();
 
+        // draw fish
+        push();
+        imageMode(CENTER);
+        image(fish, fingerX, fingerY, 40, 40);
+        pop();
+
         // when reaching 0
         if (countdownNumber === 0) {
             countdown = false;
@@ -175,7 +206,7 @@ function draw() {
         return;
     }
 
-    background(100);
+    background(0, 35, 102);
     //image(video, 0, 0, width, height);
     for (let i = 0; i < square.length; i++) {
         square[i].update();
@@ -218,9 +249,16 @@ function draw() {
         ellipse(fingerX, fingerY, 20, 20);
         pop();
 
+        // draw fish character
+        push();
+        imageMode(CENTER);
+        image(fish, fingerX, fingerY, 40, 40);
+        pop();
+
         
+        // formula: y position of pipe +- the y of the height of the pipe
         //detect character collision with pipe 1
-        if (fingerX > start && fingerX < start + 25 && (fingerY < 300 || fingerY > height - 100))
+        if (fingerX > start && fingerX < start + 25 && (fingerY < 300 || fingerY > 500))
             {
             // collision
             gameOver = true;
@@ -229,6 +267,14 @@ function draw() {
         //detect character collision with pipe 2
         
         if (fingerX > start2 && fingerX < start2 + 25 && (fingerY < 100 || fingerY > 300))
+            {
+            // collision
+            gameOver = true;
+            noLoop(); // stop the game loop on collision
+        }
+
+        //detect character collision with pipe 3
+        if (fingerX > start3 && fingerX < start3 + 25 && (fingerY < 200 || fingerY > 400))
             {
             // collision
             gameOver = true;
