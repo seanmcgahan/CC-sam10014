@@ -36,15 +36,18 @@ let passedPipe3 = false;
 // visual style
 let fish; // image of the fish character
 let reefTop; // top part of the reef, placed over pipe
-let reefBottom; // bottom part of the reef, placed under pipe
+let reefBottom; // bottom part of the reef, placed over pipe
+let reefBottomFlipped; // flipped bottom part of the reef, placed over pipe
+let reefTopFlipped; // flipped top part of the reef, placed over pipe
 
-// class of squares (based code off example from class a few weeks ago, changed from circles to squares )
+// class of squares
 class Square {
     constructor(mySize) {
         this.diam = mySize;
         this.col = color(random(255), random(255), random(255));
 
-        this.xpos = random(this.diam, width - this.diam);
+        // this.xpos = random(this.diam, width - this.diam);
+        this.xpos = width + random(0, 200);
         this.ypos = random(this.diam, height - this.diam);
 
         this.xspeed = random(1, 5);
@@ -63,38 +66,86 @@ class Square {
     render() {
         noStroke(); 
         fill(this.col);
+        push();
+        rectMode(CENTER);
         rect(this.xpos, this.ypos, this.diam);
+        pop();
+    }
+
+    reset() {
+        this.xpos = width + random(0, 200);
+        this.ypos = random(this.diam, height - this.diam);
     }
 }
 
 // have three different pipes come across screen at different heights
 // I called these pipes at first but they are more like gates, was thinking of flappybird
 function drawPipe() {
+    // push();
+    // noStroke();
+    // noFill();
+    // rect(start, 0, 25, 300);
+    // image(reefTop, start - 16, 0, 55, 305);
+    // rect(start, 500, 25, 500);
+    // image(reefBottom, start - 16, 500, 55, 305);
+    // pop();
+
+    let flip = floor(millis() / 1000);
+
     push();
     noStroke();
     noFill();
     rect(start, 0, 25, 300);
-    image(reefTop, start - 16, 0, 55, 305);
+    if (flip % 2 == 0) {
+        image(reefTopFlipped, start - 16, 0, 55, 305);
+    } else {
+        image(reefTop, start - 16, 0, 55, 305);
+    }
+    // image(reefTop, start - 16, 0, 55, 305);
+    // image(reefTop, start - 16, 0, 55, 305);
     rect(start, 500, 25, 500);
-    image(reefBottom, start - 16, 500, 55, 305);
+    // modulo draw other pipe
+    if (flip % 2 == 0) {
+        image(reefBottomFlipped, start - 16, 500, 55, 305);
+    } else {
+        image(reefBottom, start - 16, 500, 55, 305);
+    }
+    // image(reefBottom, start - 16, 500, 55, 305);
     pop();
 
     push();
     noStroke();
     noFill();
     rect(start2, -200, 25, 300);
-    image(reefTop, start2 - 16, -200, 55, 305);
+    if (flip % 2 == 0) {
+        image(reefTopFlipped, start2 - 16, -200, 55, 305);
+    } else {
+        image(reefTop, start2 - 16, -200, 55, 305);
+    }
     rect(start2, 300, 25, 300);
-    image(reefBottom, start2 - 16, 300, 55, 305);
+    if (flip % 2 == 0) {
+        image(reefBottomFlipped, start2 - 16, 300, 55, 305);
+    } else {
+        image(reefBottom, start2 - 16, 300, 55, 305);
+    }
     pop();
 
     push();
     noStroke();
     noFill();
     rect(start3, -100, 25, 300);
-    image(reefTop, start3 - 16, -100, 55, 305);
+    if (flip % 2 == 0) {
+        image(reefTopFlipped, start3 - 16, -100, 55, 305);
+    } else {
+        image(reefTop, start3 - 16, -100, 55, 305);
+    }
     rect(start3, 400, 25, 300);
-    image(reefBottom, start3 - 16, 400, 55, 305);
+    if (flip % 2 == 0) {
+        image(reefBottomFlipped, start3 - 16, 400, 55, 305);
+    } else {
+        image(reefBottom, start3 - 16, 400, 55, 305);
+    }
+    // image(reefBottom, start3 - 16, 400, 55, 305);
     pop();
 }
 
@@ -109,6 +160,8 @@ async function setup() {
     fish = await loadImage('assets/fish1.png');
     reefTop = await loadImage('assets/reef Top.png');
     reefBottom = await loadImage('assets/reef Bottom.png');
+    reefBottomFlipped = await loadImage('assets/reef Bottom flipped.png');
+    reefTopFlipped = await loadImage('assets/reef Top flipped.png');
         
 // html text
 instructions = createP('Use your index finger to navigate through the gates and avoid the squares!');
@@ -185,13 +238,13 @@ function draw() {
         countdownNumber = 3 - Math.floor((millis() - countdownStart) / 1000);
         text(countdownNumber, width / 2, height / 2);
 
-        // draw index
-        push();
-        noFill();
-        colorMode(HSB);
-        stroke(180, 100, 100)
-        ellipse(fingerX, fingerY, 20, 20);
-        pop();
+        // // draw index
+        // push();
+        // noFill();
+        // colorMode(HSB);
+        // stroke(180, 100, 100)
+        // ellipse(fingerX, fingerY, 20, 20);
+        // pop();
 
         // draw fish
         push();
@@ -356,6 +409,10 @@ function keyPressed() {
     if (key === 'm' && gameOver) {
         menu = true;
         loop();
+        //reset squares
+        for (let i = 0; i < square.length; i++) {
+            square[i].reset();
+        }
     }
 
     if (key === ' ' && menu) {
