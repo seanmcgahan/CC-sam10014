@@ -158,13 +158,13 @@ function draw() {
         textSize(80);
         text('Get Ready', width / 2, height / 2);
         // draw index
-        push();
-        noFill();
-        colorMode(HSB);
-        stroke(180, 100, 100)
-        ellipse(fingerX, fingerY, 20, 20);
-        pop();
-        // return;
+        // push();
+        // noFill();
+        // colorMode(HSB);
+        // stroke(180, 100, 100)
+        // ellipse(fingerX, fingerY, 20, 20);
+        // pop();
+        // // return;
 
         // draw fish
         push();
@@ -242,12 +242,12 @@ function draw() {
 
 
         // draw index finger
-        push();
-        noFill();
-        colorMode(HSB);
-        stroke(180, 100, 100)
-        ellipse(fingerX, fingerY, 20, 20);
-        pop();
+        // push();
+        // noFill();
+        // colorMode(HSB);
+        // stroke(180, 100, 100)
+        // ellipse(fingerX, fingerY, 20, 20);
+        // pop();
 
         // draw fish character
         push();
