@@ -184,10 +184,10 @@ let pipe3BottomHeight = pipe3TopHeight + 500;
 
 // load fish image
     // fish = await loadImage('assets/fish1.png');
-    reefTop = await loadImage('assets/reef Top.png');
-    reefBottom = await loadImage('assets/reef Bottom.png');
-    reefBottomFlipped = await loadImage('assets/reef Bottom flipped.png');
-    reefTopFlipped = await loadImage('assets/reef Top flipped.png');
+    reefTop = await loadImage('assets/Reef Top.png');
+    reefBottom = await loadImage('assets/Reef Bottom.png');
+    reefBottomFlipped = await loadImage('assets/Reef Bottom flipped.png');
+    reefTopFlipped = await loadImage('assets/Reef Top flipped.png');
     deadFish = await loadImage('assets/Fish Dead.png');
     // crabRed1 = await loadImage('assets/Crab Red1.png');
     // crabBlue1 = await loadImage('assets/Crab Blue1.png');
