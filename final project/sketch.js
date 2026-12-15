@@ -61,6 +61,10 @@ let movingPipe = 0;
 let amplitude = 20; // amplitude of the sine wave
 let PipeSpeed = 0.03; // speed of the sine wave
 
+let oceanFont;
+
+let oceanFont2;
+
 // class of squares
 class Square {
     constructor(mySize) {
@@ -179,6 +183,9 @@ let pipe2BottomHeight = pipe2TopHeight + 500;
 let pipe3TopHeight = random(-200, 0);
 let pipe3BottomHeight = pipe3TopHeight + 500;
 
+// font
+oceanFont = await loadFont('assets/BLUE OCEAN.ttf');
+oceanFont2 = await loadFont('assets/The Ocean.ttf');
 
 
 // load fish image
@@ -270,6 +277,7 @@ function draw() {
         stroke(5);
         textAlign(CENTER, CENTER);
         textSize(80);
+        textFont(oceanFont);
         text('Gulf Stream', width / 2, height / 2);
         textSize(20);
         text('Press Space To Start', width / 2, height / 2 + 75);
@@ -291,7 +299,9 @@ function draw() {
         stroke(5);
         textAlign(CENTER, CENTER);
         textSize(80);
+        textFont(oceanFont);
         text('Get Ready!', width / 2, height / 3);
+        textFont(oceanFont2);
         textSize(20);
         text('Use your index finger to navigate through the seaweed gates and avoid the crustaceans!', width / 2, height / 2);
         textSize(14); 
@@ -312,6 +322,7 @@ function draw() {
         stroke(5);
         textAlign(CENTER, CENTER);
         textSize(80);
+        textFont(oceanFont);
         // countdown from 3
         countdownNumber = 3 - Math.floor((millis() - countdownStart) / 1000);
         text(countdownNumber, width / 2, height / 2);
@@ -420,6 +431,8 @@ function draw() {
             textSize(20);
             text('Press space to continue', width / 2, height / 2 + 75);
             text('Press "m" to return to menu', width / 2, height / 2 + 100);
+            text('Score: ' + score, width / 2, height / 2 + 125);
+            text('High Score: ' + highScore, width / 2, height / 2 + 150);
             pop();
 
             speed = 3; // reset speed 
@@ -441,6 +454,9 @@ function draw() {
         }
     }
 
+    if (score > highScore) {
+        highScore = score;
+    }
 
     // draw score
         push();
