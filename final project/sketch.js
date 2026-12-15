@@ -14,7 +14,6 @@ let speed = 3; // speed pipes move across at
 
 let speedBoost = 0; // boost for the squares
 
-
 let square = [];
 let numSquare = 20;
 
@@ -186,7 +185,7 @@ let pipe3BottomHeight = pipe3TopHeight + 500;
     // fish = await loadImage('assets/fish1.png');
     reefTop = await loadImage('assets/Reef Top.png');
     reefBottom = await loadImage('assets/Reef Bottom.png');
-    reefBottomFlipped = await loadImage('assets/Reef Bottom flipped.png');
+    reefBottomFlipped = await loadImage('assets/Reef bottom flipped.png');
     reefTopFlipped = await loadImage('assets/Reef Top flipped.png');
     deadFish = await loadImage('assets/Fish Dead.png');
     // crabRed1 = await loadImage('assets/Crab Red1.png');
