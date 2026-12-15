@@ -197,9 +197,9 @@ let pipe3BottomHeight = pipe3TopHeight + 500;
     crabImages[3] = await loadImage('assets/Crab Red2.png');
 
     // sprite animation for fish
-    fishAnimation[0] = await loadImage('assets/fish1.png');
+    fishAnimation[0] = await loadImage('assets/Fish1.png');
     fishAnimation[1] = await loadImage('assets/Fish Down Frame.png');
-    fishAnimation[2] = await loadImage('assets/fish2.png');
+    fishAnimation[2] = await loadImage('assets/Fish2.png');
     fishAnimation[3] = await loadImage('assets/Fish Up Frame.png');
 
     for (let i = 0; i < numSquare; i++) {
