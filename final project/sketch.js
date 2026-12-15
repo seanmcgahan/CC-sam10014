@@ -12,8 +12,12 @@ let start3 = 1500;
 
 let speed = 3; // speed pipes move across at
 
+
 let square = [];
 let numSquare = 20;
+
+let pipes = [];
+let numPipe = 1;
 
 // state of game
 let gameOver = false;
@@ -27,11 +31,7 @@ let countdownStart = 0;
 
 // score logic
 let score = 0;
-
-let passedPipe1 = false;
-let passedPipe2 = false;
-let passedPipe3 = false;
-
+let highScore = 0;
 
 // visual style
 let fish; // image of the fish character
@@ -78,82 +78,75 @@ class Square {
     }
 }
 
-// have three different pipes come across screen at different heights
-// I called these pipes at first but they are more like gates, was thinking of flappybird
-function drawPipe() {
-    // push();
-    // noStroke();
-    // noFill();
-    // rect(start, 0, 25, 300);
-    // image(reefTop, start - 16, 0, 55, 305);
-    // rect(start, 500, 25, 500);
-    // image(reefBottom, start - 16, 500, 55, 305);
-    // pop();
+// pipe class
+class Pipe {
+    constructor(pipeX, topY, bottomY) {
+        this.pipeX = pipeX;
+        this.topY = topY;
+        this.bottomY = bottomY;
+        this.width = 55;
+        this.height = 305
 
-    let flip = floor(millis() / 1000);
+        this.xspeed = 3;
+        this.passed = false;
+    }
 
-    push();
-    noStroke();
-    noFill();
-    rect(start, 0, 25, 300);
-    if (flip % 2 == 0) {
-        image(reefTopFlipped, start - 16, 0, 55, 305);
-    } else {
-        image(reefTop, start - 16, 0, 55, 305);
+    update() {
+        this.pipeX -= this.xspeed;
+        if (this.pipeX < -this.width) {
+            this.pipeX = width;
+            this.passed = false;
+        }
     }
-    // image(reefTop, start - 16, 0, 55, 305);
-    // image(reefTop, start - 16, 0, 55, 305);
-    rect(start, 500, 25, 500);
-    // modulo draw other pipe
-    if (flip % 2 == 0) {
-        image(reefBottomFlipped, start - 16, 500, 55, 305);
-    } else {
-        image(reefBottom, start - 16, 500, 55, 305);
-    }
-    // image(reefBottom, start - 16, 500, 55, 305);
-    pop();
 
-    push();
-    noStroke();
-    noFill();
-    rect(start2, -200, 25, 300);
-    if (flip % 2 == 0) {
-        image(reefTopFlipped, start2 - 16, -200, 55, 305);
-    } else {
-        image(reefTop, start2 - 16, -200, 55, 305);
+    display(reefTop, reefBottom, reefTopFlipped, reefBottomFlipped) {
+        push();
+        noStroke();
+        noFill();
+        rect(this.pipeX, this.topY, this.width, this.height);
+        if (floor(millis() / 1000) % 2 == 0) {
+            image(reefTopFlipped, this.pipeX - 16, this.topY, this.width, this.height);
+        } else {
+            image(reefTop, this.pipeX - 16, this.topY, this.width, this.height);
+        }
+        rect(this.pipeX, this.bottomY, this.width, this.height);
+        if (floor(millis() / 1000) % 2 == 0) {
+            image(reefBottomFlipped, this.pipeX - 16, this.bottomY, this.width, this.height);
+        } else {
+            image(reefBottom, this.pipeX - 16, this.bottomY, this.width, this.height);
+        }
+        pop();
     }
-    rect(start2, 300, 25, 300);
-    if (flip % 2 == 0) {
-        image(reefBottomFlipped, start2 - 16, 300, 55, 305);
-    } else {
-        image(reefBottom, start2 - 16, 300, 55, 305);
-    }
-    pop();
 
-    push();
-    noStroke();
-    noFill();
-    rect(start3, -100, 25, 300);
-    if (flip % 2 == 0) {
-        image(reefTopFlipped, start3 - 16, -100, 55, 305);
-    } else {
-        image(reefTop, start3 - 16, -100, 55, 305);
+    // reset pipe position
+    reset() {
+        this.pipeX = pipeX;
     }
-    rect(start3, 400, 25, 300);
-    if (flip % 2 == 0) {
-        image(reefBottomFlipped, start3 - 16, 400, 55, 305);
-    } else {
-        image(reefBottom, start3 - 16, 400, 55, 305);
-    }
-    // image(reefBottom, start3 - 16, 400, 55, 305);
-    pop();
 }
+
+
+
+
 
 async function setup() {
     createCanvas(1200, 600);
 
+    // pipe random heights
+let pipe1TopHeight = random(-200, 0);
+let pipe1BottomHeight = pipe1TopHeight + 500;
+let pipe2TopHeight = random(-200, 0);
+let pipe2BottomHeight = pipe2TopHeight + 500;
+let pipe3TopHeight = random(-200, 0);
+let pipe3BottomHeight = pipe3TopHeight + 500;
+
     for (let i = 0; i < numSquare; i++) {
         square.push(new Square(random(10, 50)));
+    }
+    
+    for (let i = 0; i < numPipe; i++) {
+        pipes.push(new Pipe(600, pipe1TopHeight, pipe1BottomHeight));
+        pipes.push(new Pipe(1000, pipe2TopHeight, pipe2BottomHeight));
+        pipes.push(new Pipe(1400, pipe3TopHeight, pipe3BottomHeight));
     }
 
 // load fish image
@@ -210,14 +203,7 @@ function draw() {
         textAlign(CENTER, CENTER);
         textSize(80);
         text('Get Ready', width / 2, height / 2);
-        // draw index
-        // push();
-        // noFill();
-        // colorMode(HSB);
-        // stroke(180, 100, 100)
-        // ellipse(fingerX, fingerY, 20, 20);
-        // pop();
-        // // return;
+    
 
         // draw fish
         push();
@@ -238,13 +224,6 @@ function draw() {
         countdownNumber = 3 - Math.floor((millis() - countdownStart) / 1000);
         text(countdownNumber, width / 2, height / 2);
 
-        // // draw index
-        // push();
-        // noFill();
-        // colorMode(HSB);
-        // stroke(180, 100, 100)
-        // ellipse(fingerX, fingerY, 20, 20);
-        // pop();
 
         // draw fish
         push();
@@ -266,27 +245,12 @@ function draw() {
         square[i].render();
     }
 
-
-    drawPipe();
-    start = start - speed;
-    start2 = start2 - speed;
-    start3 = start3 - speed;
-
-    // reset position across screen
-    if (start < -25) {
-        start = width + 25;
-        passedPipe1 = false; // reset passedPipe1 when pipe resets
+    for (let i = 0; i < pipes.length; i++) {
+        pipes[i].update();
+        pipes[i].display(reefTop, reefBottom, reefTopFlipped, reefBottomFlipped);
     }
 
-    if (start2 < -25) {
-        start2 = width + 25;
-        passedPipe2 = false; // reset passedPipe2 when pipe resets
-    }
 
-    if (start3 < -25) {
-        start3 = width + 25;
-        passedPipe3 = false; // reset passedPipe3 when pipe resets
-    }
 
     if (hands.length > 0) {
         fingerX = map(hands[0].index_finger_tip.x, 100, 1100, 0, 1200);
@@ -294,45 +258,13 @@ function draw() {
         fingerY = hands[0].index_finger_tip.y;
 
 
-        // draw index finger
-        // push();
-        // noFill();
-        // colorMode(HSB);
-        // stroke(180, 100, 100)
-        // ellipse(fingerX, fingerY, 20, 20);
-        // pop();
 
         // draw fish character
         push();
         imageMode(CENTER);
         image(fish, fingerX, fingerY, 40, 40);
         pop();
-
         
-        // formula: y position of pipe +- the y of the height of the pipe
-        //detect character collision with pipe 1
-        if (fingerX > start && fingerX < start + 25 && (fingerY < 300 || fingerY > 500))
-            {
-            // collision
-            gameOver = true;
-            noLoop(); // stop the game loop on collision
-        }
-        //detect character collision with pipe 2
-        
-        if (fingerX > start2 && fingerX < start2 + 25 && (fingerY < 100 || fingerY > 300))
-            {
-            // collision
-            gameOver = true;
-            noLoop(); // stop the game loop on collision
-        }
-
-        //detect character collision with pipe 3
-        if (fingerX > start3 && fingerX < start3 + 25 && (fingerY < 200 || fingerY > 400))
-            {
-            // collision
-            gameOver = true;
-            noLoop(); // stop the game loop on collision
-        }
         
         //detect character collision with squares
         for (let i = 0; i < square.length; i++) {
@@ -349,6 +281,24 @@ function draw() {
             }
         }
 
+    
+
+        // detect collision with pipes class
+        for (let i = 0; i < pipes.length; i++) {
+            let pipe = pipes[i];
+
+            let insidePipeX = fingerX > pipe.pipeX && fingerX < pipe.pipeX + 25;
+
+            let hitTopPipe = fingerY > pipe.topY && fingerY < pipe.topY + 300;
+            let hitBottomPipe = fingerY > pipe.bottomY && fingerY < pipe.bottomY + 300;
+
+            if (insidePipeX && (hitTopPipe || hitBottomPipe)) {
+                // collision
+                gameOver = true;
+                noLoop(); // stop the game loop on collision
+            }
+        }
+        
 
 
         if (gameOver) {
@@ -367,21 +317,15 @@ function draw() {
         }
 
     }
-     // scoring
-        if (fingerX > start + 25 && !passedPipe1) {
-            score++;
-            passedPipe1 = true;
-        }
+   
 
-        if (fingerX > start2 + 25 && !passedPipe2) {
+    // new scoring
+    for (let i = 0; i < pipes.length; i++) {
+        if (!pipes[i].passed && fingerX > pipes[i].pipeX + 25) {
             score++;
-            passedPipe2 = true;
+            pipes[i].passed = true;
         }
-
-        if (fingerX > start3 + 25 && !passedPipe3) {
-            score++;
-            passedPipe3 = true;
-        }
+    }
 
 
     // draw score
@@ -412,6 +356,7 @@ function keyPressed() {
         //reset squares
         for (let i = 0; i < square.length; i++) {
             square[i].reset();
+            pipes[i].reset();
         }
     }
 
