@@ -121,7 +121,7 @@ class Pipe {
         this.passed = false;
 
         // offset for oscilation
-        // I did have to use some assistance from the week 6 class llm to get this oscilation to work. 
+        // I did have to use some assistance from the week 7 class llm to get this oscilation to work. 
         // Was initially trying to add the sin movement to the starting positions entered further down, but that didn't work
         this.offset = random(-50, 50); // random offset for the sine wave
 
@@ -212,9 +212,6 @@ let pipe3BottomHeight = pipe3TopHeight + 500;
         pipes.push(new Pipe(2200, pipe3TopHeight, pipe3BottomHeight));
     }
 
-// // html text
-// instructions = createP('Use your index finger to navigate through the gates and avoid the squares!');
-// instructions.position(358, 690);
 
 // ml set up
     handPose = await ml5.handPose({ maxHands: 1, flipped: true });
