@@ -65,6 +65,9 @@ let oceanFont;
 
 let oceanFont2;
 
+// sound
+let underwaterSound;
+
 // class of squares
 class Square {
     constructor(mySize) {
@@ -187,6 +190,9 @@ let pipe3BottomHeight = pipe3TopHeight + 500;
 oceanFont = await loadFont('assets/BLUE OCEAN.ttf');
 oceanFont2 = await loadFont('assets/The Ocean.ttf');
 
+// sound
+underwaterSound = await loadSound('assets/Underwater.mp3');
+
 
 // load fish image
     // fish = await loadImage('assets/fish1.png');
@@ -270,6 +276,7 @@ let animationRate = frameCount % 60;
 
 
 function draw() {
+
 // load menu screen
     if (menu) {
         background(0, 35, 102);
@@ -474,6 +481,10 @@ function gotHands(results) {
 }
 
 function keyPressed() {
+
+    underwaterSound.play();
+
+
     if (key === ' ' && gameOver) {
         gameOver = false;
         score = 0; // reset the score
