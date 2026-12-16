@@ -287,7 +287,8 @@ function draw() {
         textFont(oceanFont);
         text('Gulf Stream', width / 2, height / 2);
         textSize(20);
-        text('Press Space To Start', width / 2, height / 2 + 75);
+        textFont(oceanFont2);
+        text('Press Space To Begin', width / 2, height / 2 + 75);
         return;
     }
 
@@ -312,8 +313,9 @@ function draw() {
         textSize(20);
         text('Use your index finger to navigate through the seaweed gates and avoid the crustaceans!', width / 2, height / 2);
         textSize(14); 
-        text('Ensure you are in a well lit area and your finger/hand is visible to the camera', width / 2, height / 2 + 50);
         text('Press Space When You Are Ready to Start', width / 2, height / 2 + 100);
+        textFont('Georgia');
+        text('Ensure you are in a well lit area and your finger/hand is visible to the camera', width / 2, 580);
 
     
 
@@ -436,10 +438,9 @@ function draw() {
             textSize(80);
             text('Game Over', width / 2, height / 2);
             textSize(20);
-            text('Press space to continue', width / 2, height / 2 + 75);
-            text('Press "m" to return to menu', width / 2, height / 2 + 100);
-            text('Score: ' + score, width / 2, height / 2 + 125);
-            text('High Score: ' + highScore, width / 2, height / 2 + 150);
+            text('Press space to continue', width / 2, height / 2 + 175);
+            text('Press "M" to return to menu', width / 2, height / 2 + 225);
+            text('High Score: ' + highScore, width / 2, height / 2 - 200);
             pop();
 
             speed = 3; // reset speed 
